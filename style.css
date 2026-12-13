@@ -1,0 +1,878 @@
+/* =========================================================
+   基本設定・カラーパレット（ガーリーテイスト）
+   ========================================================= */
+:root {
+  --main-color: #ef86a9;      /* メインビジュアルの鮮やかなピンク */
+  --accent-color: #d94f82;    /* 主役感のあるローズピンク */
+  --bg-color: #fff3f7;        /* メインビジュアルに合わせた淡ピンク */
+  --text-color: #573943;      /* ピンクに馴染むダークローズブラウン */
+  --border-color: #eca6bd;    /* 柔らかなピンクの線 */
+  --accent-deep: #b83a6b;     /* ホバーやフッター用の濃いローズ */
+  --pink-100: #ffe6ee;        /* セクション背景用の淡いピンク */
+  --pink-200: #f9c4d5;        /* 点線・区切り線用 */
+  --mv-top: #ed7199;          /* メインビジュアルのグラデ上 */
+  --mv-bottom: #f2a0bc;       /* メインビジュアルのグラデ下 */
+  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-en: 'Cinzel', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   共通パーツ（見出し・丸枠ボックス）
+   ========================================================= */
+.section {
+  padding: 80px 0;
+  border-bottom: 1px dashed var(--border-color);
+  scroll-margin-top: 125px;
+}
+
+/* セクションごとに淡いピンクを交互に敷いてリズムを出す */
+#story, #about { background-color: var(--pink-100); }
+
+.section-title {
+  font-family: var(--font-en);
+  font-size: 2.2rem;
+  text-align: center;
+  color: var(--accent-color);
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+}
+
+/* ワイヤーフレーム特有の丸みのある大型枠 */
+.rounded-box {
+  border: 2px solid var(--border-color);
+  border-radius: 24px;
+  background-color: #ffffff;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(217, 79, 130, 0.10);
+}
+
+/* =========================================================
+   ヘッダー
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 162px;
+  height: 90px;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.site-nav a {
+  font-family: var(--font-en);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--text-color);
+  transition: color 0.3s;
+}
+
+.site-nav a:hover {
+  color: var(--accent-color);
+}
+
+/* ハンバーガーボタン (SP用) */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hamburger-btn span {
+  width: 25px;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: 0.3s;
+}
+
+/* =========================================================
+   TOP / メインビジュアル
+   ========================================================= */
+.section-top {
+  padding-top: 125px; /* ヘッダーとティッカーの高さを考慮 */
+}
+
+.main-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 0 44px;             /* 下はウェーブ分の余白 */
+  background: linear-gradient(180deg, var(--mv-top) 0%, var(--mv-bottom) 100%);
+}
+
+/* 画像は切り取らず全体を表示。最初の画面に収まる高さに制限する */
+.main-visual img {
+  width: auto;
+  max-width: min(100%, 1200px);
+  max-height: calc(100vh - 125px - 44px);
+  max-height: calc(100svh - 125px - 44px);
+  object-fit: contain;
+}
+
+/* 下端をゆるやかなウェーブにして本文の背景へなじませる */
+.main-visual::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C180 44 360 44 540 26S900 0 1080 14s240 20 360 8v22H0Z' fill='%23fff3f7'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.top-news {
+  margin-top: 50px;
+}
+
+.news-list {
+  list-style: none;
+}
+
+.news-list li {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--pink-200);
+}
+
+.news-list li:last-child {
+  border-bottom: none;
+}
+
+.news-list .date {
+  font-family: var(--font-en);
+  color: var(--accent-color);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* PRODUCT INFO */
+.product-info {
+  margin-top: 50px;
+}
+
+.product-content {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   STORY / ABOUT
+   ========================================================= */
+.story-box, .about-box {
+  text-align: center;
+}
+
+.story-box h3, .about-box h3 {
+  color: var(--accent-color);
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+/* =========================================================
+   CHARACTER（大きな立ち絵ステージ＋アイコン選択）
+   ========================================================= */
+.container-wide { max-width: 1080px; }
+
+.chara-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  align-items: end;
+  min-height: 620px;
+  border: 2px solid var(--border-color);
+  border-radius: 32px;
+  background: linear-gradient(145deg, #fff1f6 0%, #f8cada 100%);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(217, 79, 130, 0.15);
+}
+
+.chara-watermark {
+  position: absolute;
+  left: 4%;
+  top: 4%;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 1;
+  color: rgba(217, 79, 130, 0.12);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ステージ内：左に立ち絵、右に縦書きセリフ（被り防止のためフレックスで分離） */
+.chara-visual {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 14px 0 18px;
+}
+
+.chara-figure {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  max-height: 596px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+}
+
+.chara-figure img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 596px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* 立ち絵の右側：縦書きセリフ（ステージ） */
+.chara-voice-v {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 68px;
+  padding-right: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.chara-profile {
+  position: relative;
+  align-self: center;
+  padding: 40px 40px 40px 16px;
+}
+
+.chara-role {
+  display: inline-block;
+  padding: 2px 14px;
+  border: 1px solid var(--accent-color);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  letter-spacing: 0.1em;
+}
+
+.chara-name {
+  margin-top: 12px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chara-name-en {
+  font-family: var(--font-en);
+  letter-spacing: 0.18em;
+  color: var(--accent-color);
+  margin-bottom: 22px;
+}
+
+.chara-desc { line-height: 2; margin-bottom: 24px; }
+
+.more-btn {
+  display: inline-block;
+  padding: 8px 28px;
+  border-radius: 999px;
+  background-color: var(--accent-color);
+  color: #fff;
+  letter-spacing: 0.08em;
+  transition: background-color 0.3s;
+}
+.more-btn:hover { background-color: var(--accent-deep); }
+
+/* 切り替え時のフェード */
+.chara-figure img, .chara-profile, .chara-voice-v { transition: opacity 0.25s ease, transform 0.25s ease; }
+.chara-stage.is-switching .chara-figure img,
+.chara-stage.is-switching .chara-voice-v,
+.chara-stage.is-switching .chara-profile { opacity: 0; transform: translateY(6px); }
+
+/* アイコン選択：角丸の四角で顔が分かる大きさ */
+.character-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.slider-arrow {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+.slider-arrow:hover { background-color: var(--accent-color); color: #fff; }
+
+.chara-thumbnails {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 10px 6px 12px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.chara-thumbnails::-webkit-scrollbar { display: none; }
+
+.chara-thumb {
+  flex: 0 0 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-color);
+  scroll-snap-align: center;
+}
+
+.chara-thumb img {
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  border: 3px solid #fff;
+  background-color: #fff;
+  object-fit: cover;
+  object-position: center top;   /* 顔が切れないよう上寄せ */
+  box-shadow: 0 3px 10px rgba(217, 79, 130, 0.3);
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.thumb-name { font-size: 0.72rem; line-height: 1.3; text-align: center; }
+
+.chara-thumb:hover img,
+.chara-thumb.active img {
+  opacity: 1;
+  border-color: var(--accent-color);
+  transform: translateY(-4px);
+}
+.chara-thumb.active .thumb-name { color: var(--accent-color); font-weight: 600; }
+
+.chara-thumb:focus-visible,
+.slider-arrow:focus-visible,
+.more-btn:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+
+/* =========================================================
+   架空サイト告知ティッカー（ヘッダー直下に常時表示）
+   ========================================================= */
+
+.fiction-ticker {
+  position: fixed;
+  left: 0;
+  top: 91px;
+  width: 100%;
+  height: 34px;
+  background-color: var(--accent-color);
+  color: #fff;
+  overflow: hidden;
+  z-index: 1100;
+  font-size: 0.85rem;
+  line-height: 34px;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.ticker-track span { padding-right: 4em; white-space: nowrap; }
+
+/* 同じ文を4つ並べ、1つ分(25%)動かして繰り返す */
+@keyframes ticker-scroll { to { transform: translateX(-25%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .fiction-ticker { overflow-x: auto; }
+}
+
+/* =========================================================
+   イントロ（ローディング＋ABOUT告知）
+   ========================================================= */
+body.is-intro { overflow: hidden; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 20px;
+  overflow-y: auto;
+  background: linear-gradient(145deg, #ed7199 0%, #f6b1ca 100%);
+  transition: opacity 0.6s ease;
+}
+.intro.is-leaving { opacity: 0; pointer-events: none; }
+
+.intro-inner {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  text-align: center;
+}
+
+.intro-molecule { width: min(320px, 80%); height: auto; margin: 0 auto; overflow: visible; }
+
+.intro-loading {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(184, 58, 107, 0.35);
+  margin: 18px 0 20px;
+}
+.dots i { font-style: normal; animation: dot-blink 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: 0.2s; }
+.dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot-blink { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
+
+.intro-notice {
+  text-align: center;
+  padding: 22px 26px;
+  border: 2px solid #fff;
+  border-radius: 24px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(184, 58, 107, 0.25);
+}
+.intro-notice h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+  color: var(--accent-color);
+}
+.warn-icon { flex: 0 0 28px; width: 28px; height: 28px; }
+.intro-notice p { font-size: 0.92rem; line-height: 1.9; }
+.intro-notice p + p { margin-top: 6px; }
+.intro-notice .intro-key { font-weight: 600; margin-bottom: 10px; }
+
+/* 自動で閉じるまでの残り時間バー */
+.intro-progress {
+  width: 160px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+.intro-progress span {
+  display: block;
+  height: 100%;
+  background-color: #fff;
+  transform-origin: left;
+  animation: intro-progress var(--intro-duration, 7s) linear forwards;
+}
+@keyframes intro-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i { animation: none; }
+  .intro { transition: none; }
+}
+
+/* =========================================================
+   フッター
+   ========================================================= */
+.site-footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, var(--mv-bottom) 0%, var(--mv-top) 100%);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+/* =========================================================
+   キャラクター個別ページ
+   ========================================================= */
+.chara-page { padding-top: 150px; border-bottom: none; }
+
+.profile-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 28px;
+  min-height: 620px;
+  padding: 36px;
+  border: 2px solid var(--c);
+  border-radius: 32px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(217, 79, 130, 0.12);
+}
+
+.sheet-info { align-self: center; }
+.sheet-head { display: flex; align-items: center; gap: 24px; }
+
+.sheet-icon {
+  flex: 0 0 132px;
+  width: 132px;
+  height: 132px;
+  border-radius: 24px;
+  border: 3px solid var(--c);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.sheet-role {
+  display: inline-block;
+  padding: 1px 14px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--c-on);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.sheet-role span { opacity: 0.85; }
+
+.sheet-kanji {
+  margin-top: 6px;
+  font-family: 'Yomogi', var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: var(--text-color);
+}
+.sheet-kanji rt { font-size: 0.8rem; letter-spacing: 0.25em; }
+.name-gap { display: inline-block; width: 0.7em; }
+
+.sheet-en {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1;
+  color: var(--c);
+  transform: rotate(-3deg);
+}
+
+/* 名前と同じ枠の中のプロフィール */
+.sheet-profile {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-left: 6px solid var(--c);
+  border-radius: 0 16px 16px 0;
+  background: color-mix(in srgb, var(--c) 9%, #fff);
+}
+.sheet-profile h4, .hormone-box h4 {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1rem;
+  color: var(--c-deep);
+}
+.sheet-profile p { line-height: 2; }
+
+/* 立ち絵エリア：左に立ち絵、右に縦書きセリフ（被り防止） */
+.sheet-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 560px;
+  padding: 20px 64px 0 8px;
+}
+
+.art-bar { position: absolute; width: 18px; background: var(--c); opacity: 0.9; pointer-events: none; }
+.art-bar-1 { right: 26px; top: 22%; height: 58%; }
+.art-bar-2 { right: 4px;  top: 8%;  height: 50%; background: var(--c-deep); }
+
+.art-full {
+  position: relative;
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  max-width: 68%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 1;
+}
+
+/* 縦書きセリフ共通（立ち絵の右側） */
+.sheet-voice, .chara-voice-v {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.85;
+  letter-spacing: 0.16em;
+  color: var(--c-deep, var(--accent-color));
+  max-height: 440px;
+  overflow: hidden;
+}
+
+.sheet-voice {
+  order: 2;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 12px;
+  z-index: 2;
+}
+
+/* 詳細ページ：キャラクターごとのセリフサイズ・縦位置・改行 */
+.detail-voice-heroine { margin-top: 48px; font-size: clamp(0.96rem, 1.18vw, 1.12rem); line-height: 1.72; letter-spacing: 0.12em; }
+.detail-voice-serotonin { margin-top: 72px; font-size: clamp(1rem, 1.28vw, 1.2rem); line-height: 1.78; letter-spacing: 0.14em; }
+.detail-voice-cortisol { margin-top: 58px; font-size: clamp(0.94rem, 1.16vw, 1.1rem); line-height: 1.68; letter-spacing: 0.12em; }
+.detail-voice-oxytocin { margin-top: 42px; font-size: clamp(0.92rem, 1.12vw, 1.08rem); line-height: 1.64; letter-spacing: 0.10em; }
+.detail-voice-adrenaline { margin-top: 64px; font-size: clamp(1rem, 1.28vw, 1.2rem); line-height: 1.78; letter-spacing: 0.14em; }
+.detail-voice-dopamine { margin-top: 54px; font-size: clamp(0.94rem, 1.16vw, 1.1rem); line-height: 1.68; letter-spacing: 0.12em; }
+.detail-voice-noradrenaline { margin-top: 68px; font-size: clamp(0.94rem, 1.16vw, 1.1rem); line-height: 1.68; letter-spacing: 0.12em; }
+
+.voice-col {
+  display: block;
+  margin-left: 0.65em;
+  white-space: nowrap;
+}
+.voice-col:nth-child(even) { margin-top: 0; }
+
+/* キャラクターごとのセリフサイズ・切れ方微調整 */
+.voice-size-heroine { margin-top: 54px; font-size: clamp(0.98rem, 1.25vw, 1.18rem); line-height: 1.72; letter-spacing: 0.13em; }
+.voice-size-serotonin { margin-top: 82px; font-size: clamp(1.02rem, 1.35vw, 1.25rem); line-height: 1.8; letter-spacing: 0.15em; }
+.voice-size-cortisol { margin-top: 72px; font-size: clamp(0.98rem, 1.25vw, 1.18rem); line-height: 1.76; letter-spacing: 0.14em; }
+.voice-size-oxytocin { margin-top: 58px; font-size: clamp(0.95rem, 1.2vw, 1.14rem); line-height: 1.68; letter-spacing: 0.12em; }
+.voice-size-adrenaline { margin-top: 68px; font-size: clamp(1.02rem, 1.35vw, 1.25rem); line-height: 1.82; letter-spacing: 0.15em; }
+.voice-size-dopamine { margin-top: 64px; font-size: clamp(0.96rem, 1.22vw, 1.16rem); line-height: 1.74; letter-spacing: 0.13em; }
+.voice-size-noradrenaline { margin-top: 76px; font-size: clamp(0.98rem, 1.25vw, 1.18rem); line-height: 1.76; letter-spacing: 0.14em; }
+
+.hormone-box { margin-top: 28px; border-left: 8px solid var(--c); }
+.hormone-box p { line-height: 2; }
+.wiki-detail { border-left-color: var(--accent-color); }
+.wiki-detail h4 { color: var(--accent-color); }
+.wiki-detail p + p { margin-top: 14px; }
+.wiki-detail .wiki-source {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.82rem;
+  color: var(--text-color);
+  line-height: 1.7;
+}
+.wiki-detail .wiki-source a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hormone-box .wiki-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--pink-200);
+  font-size: 0.85rem;
+  color: #7a5662;
+  line-height: 1.7;
+}
+
+.chara-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.chara-pager a:not(.more-btn) { color: var(--accent-color); font-size: 0.95rem; }
+.chara-pager a:not(.more-btn):hover { text-decoration: underline; }
+
+/* =========================================================
+   レスポンシブ対応 (スマートフォン: 〜768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 125px;
+    right: -100%;
+    width: 100%;
+    height: calc(100vh - 125px);
+    background-color: rgba(255, 255, 255, 0.98);
+    transition: 0.4s ease;
+    padding: 40px 0;
+  }
+
+  .site-nav.active {
+    right: 0;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .main-visual { padding-bottom: 28px; }
+  .main-visual::after { height: 28px; }
+  .main-visual img {
+    max-width: 100%;
+    max-height: calc(100vh - 125px - 28px);
+    max-height: calc(100svh - 125px - 28px);
+  }
+
+  .news-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .product-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* キャラクター（SP）：左立ち絵・右セリフで重なり防止 */
+  .chara-stage { grid-template-columns: 1fr; min-height: 0; }
+  .chara-visual { height: 390px; padding: 16px 12px 0; gap: 10px; }
+  .chara-figure { max-height: 374px; max-width: 62%; }
+  .chara-figure img { max-height: 374px; }
+  .chara-voice-v { margin-top: 24px; max-height: 290px; font-size: 0.92rem; letter-spacing: 0.12em; }
+  .voice-size-heroine { margin-top: 18px; font-size: 0.9rem; line-height: 1.65; }
+  .voice-size-serotonin { margin-top: 26px; font-size: 0.92rem; line-height: 1.7; }
+  .voice-size-cortisol { margin-top: 22px; font-size: 0.88rem; line-height: 1.68; }
+  .voice-size-oxytocin { margin-top: 16px; font-size: 0.86rem; line-height: 1.62; letter-spacing: 0.1em; }
+  .voice-size-adrenaline { margin-top: 24px; font-size: 0.92rem; line-height: 1.72; }
+  .voice-size-dopamine { margin-top: 20px; font-size: 0.88rem; line-height: 1.66; }
+  .voice-size-noradrenaline { margin-top: 28px; font-size: 0.88rem; line-height: 1.68; }
+  .voice-col { margin-left: 0.45em; }
+  .voice-col:nth-child(even) { margin-top: 0; }
+  .chara-profile { padding: 8px 24px 32px; }
+  .chara-thumb { flex-basis: 84px; }
+  .chara-thumb img { width: 84px; height: 84px; border-radius: 18px; }
+  .slider-arrow { flex-basis: 34px; width: 34px; height: 34px; }
+  .character-slider { gap: 6px; }
+
+  /* キャラクター個別ページ（SP） */
+  .chara-page { padding-top: 140px; }
+  .profile-sheet { grid-template-columns: 1fr; min-height: 0; padding: 24px 20px; }
+  .sheet-icon { flex-basis: 92px; width: 92px; height: 92px; border-radius: 18px; }
+  .sheet-art { min-height: 390px; padding: 12px 42px 0 4px; gap: 10px; }
+  .art-full { max-height: 370px; max-width: 62%; }
+  .art-bar-1 { right: 18px; }
+  .art-bar-2 { right: 2px; }
+  .sheet-voice { margin-top: 12px; max-height: 320px; font-size: 0.92rem; letter-spacing: 0.12em; }
+  .detail-voice-heroine { margin-top: 16px; font-size: 0.88rem; line-height: 1.62; letter-spacing: 0.10em; }
+  .detail-voice-serotonin { margin-top: 26px; font-size: 0.90rem; line-height: 1.66; letter-spacing: 0.11em; }
+  .detail-voice-cortisol { margin-top: 20px; font-size: 0.86rem; line-height: 1.62; letter-spacing: 0.10em; }
+  .detail-voice-oxytocin { margin-top: 14px; font-size: 0.84rem; line-height: 1.58; letter-spacing: 0.08em; }
+  .detail-voice-adrenaline { margin-top: 24px; font-size: 0.90rem; line-height: 1.68; letter-spacing: 0.11em; }
+  .detail-voice-dopamine { margin-top: 18px; font-size: 0.86rem; line-height: 1.62; letter-spacing: 0.10em; }
+  .detail-voice-noradrenaline { margin-top: 28px; font-size: 0.86rem; line-height: 1.62; letter-spacing: 0.10em; }
+  .chara-pager { font-size: 0.85rem; }
+}

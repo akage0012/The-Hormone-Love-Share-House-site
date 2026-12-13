@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ed7199">
+  <title>キャラクター詳細 - コルチゾール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&family=Yomogi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html#top"><img src="images/horumon_logo.png" alt="ホルモン恋する人シェアハウス"></a>
+      </div>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html#top">TOP</a></li>
+          <li><a href="index.html#news">NEWS</a></li>
+          <li><a href="index.html#story">STORY</a></li>
+          <li><a href="index.html#character">CHARACTER</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 架空サイト告知ティッカー（ヘッダー直下に常時表示） -->
+  <div class="fiction-ticker" role="note" aria-label="このサイトは架空のゲームサイトです">
+    <div class="ticker-track">
+      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
+    </div>
+  </div>
+
+  <main class="section chara-page" style="--c: #3b9a3e; --c-deep: #2d7a30; --c-on: #fff;">
+    <div class="container container-wide">
+      <h2 class="section-title">CHARACTER PROFILE</h2>
+
+      <!-- キャラクターデザイン資料と同じ構成：顔アイコン・名前・英名・立ち絵・アップ・セリフ -->
+      <article class="profile-sheet">
+        <div class="sheet-info">
+        <div class="sheet-head">
+          <img class="sheet-icon" src="images/icon3.PNG" alt="コルチゾールの顔アイコン">
+          <div class="sheet-name">
+            <p class="sheet-role">コルチゾール<span>／警察官</span></p>
+            <h3 class="sheet-kanji"><ruby>古知<rt>ふるち</rt></ruby><span class="name-gap"></span><ruby>宗琉<rt>ぞうる</rt></ruby></h3>
+            <p class="sheet-en">cortisol</p>
+          </div>
+        </div>
+
+          <div class="sheet-profile">
+            <h4>プロフィール</h4>
+            <p>性別：男　年齢：24歳<br>役職：警察官<br>好きなこと：見回り　苦手なこと：仲良しこよし</p>
+          </div>
+        </div>
+
+        <div class="sheet-art">
+          <p class="sheet-voice detail-voice-cortisol" aria-label="セリフ"><span class="voice-col">「……また無理をしてるのか。</span><span class="voice-col">お前は少し休むことを覚えたほうがいい」</span></p>
+          <i class="art-bar art-bar-1"></i><i class="art-bar art-bar-2"></i>
+          <img class="art-full" src="images/IMG_3892.jpg" alt="コルチゾールの立ち絵">
+        </div>
+      </article>
+
+      <div class="rounded-box hormone-box">
+        <h4>人物像・性質</h4>
+        <p>クールで厳格な警察官。無口で表情があまり変わらないため、一見すると「何を考えているのかわからない不機嫌な人」に見られがち。<br>目を開けば「戸締まりが甘い」「夜更かしは免疫力を下げる」といった小言や注意ばかりだが、それは誰よりも強い防衛本能と「みんなを絶対に傷つけさせない」という強い責任感の裏返し。夜間の見回りや防犯チェックを絶対に怠らない頑固な人。真剣な態度の裏には、相手を守りたいという熱い心がある。</p>
+      </div>
+
+      <div class="rounded-box hormone-box wiki-detail">
+        <h4>コルチゾールの詳細（ウィキペディア引用）</h4>
+        <p>コルチゾールは副腎皮質の束状層から分泌される糖質コルチコイドです。視床下部・下垂体・副腎からなるHPA軸によって分泌が調節され、ストレス時だけでなく概日リズムに沿って血中濃度が変化します。</p>
+        <p>血糖値を高める糖新生、脂肪・タンパク質代謝、免疫応答や炎症反応の抑制、血圧維持などに関わります。慢性的なストレスや副腎皮質ホルモンの過剰・不足は健康へ影響するため、コルチゾールが単純に「悪いホルモン」でも「ストレスホルモンだけ」でもありません。</p>
+        <p class="wiki-source">出典：<a href="https://ja.wikipedia.org/wiki/コルチゾール" target="_blank" rel="noopener noreferrer">ウィキペディア「コルチゾール」</a>（2026年12月閲覧）</p>
+      </div>
+
+      <nav class="chara-pager" aria-label="キャラクター切り替え">
+        <a href="serotonin.html">&lt; セロトニン</a>
+        <a href="index.html#character" class="more-btn">一覧へ戻る</a>
+        <a href="oxytocin.html">オキシトシン &gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p>&copy; 2026 The Hormone Love Share House</p>
+  </footer>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
