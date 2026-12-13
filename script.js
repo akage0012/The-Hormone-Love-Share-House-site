@@ -1,55 +1,83 @@
 document.addEventListener('DOMContentLoaded', () => {
   const thumbs = document.querySelectorAll('.chara-thumb');
-  
-  // 7人分のキャラクターデータ
+
+  // 7人分のキャラクターデータ（セリフの切れ方・サイズクラスを個別設定）
   const charaData = [
     {
       name: "ヒロイン",
       standImg: "images/hiroin3.PNG",
       page: "hiroin.html",
-      voice: "「みんなが笑って過ごせるなら、私、どんなことでも頑張れるよ。」",
+      voiceClass: "voice-size-heroine",
+      voiceLines: [
+        "「みんなが笑って",
+        "過ごせるなら、私、どんなことでも頑張れるよ。」"
+      ],
       desc: "柔らかく心優しい大学生。自分のことよりも周囲の平和や他人の幸せを優先し、個性豊かな住人たちの痛みに寄り添いながらハウスのバランスを保とうと奮闘する。"
     },
     {
       name: "セロトニン",
       standImg: "images/serotoninAs.PNG",
       page: "serotonin.html",
-      voice: "「今日も穏やかに過ごせているか？ 無理は禁物だ」",
+      voiceClass: "voice-size-serotonin",
+      voiceLines: [
+        "「今日も穏やかに",
+        "過ごせているか？無理は禁物だ。」"
+      ],
       desc: "精神の安定を司る、穏やかで包容力のある青年。日々の生活リズムを整えることが好きで、主人公のことも優しく気遣ってくれる。"
     },
     {
       name: "コルチゾール",
       standImg: "images/IMG_3892.jpg",
       page: "cortisol.html",
-      voice: "「……また無理をしてるのか。お前は少し休むことを覚えたほうがいい」",
+      voiceClass: "voice-size-cortisol",
+      voiceLines: [
+        "「また無理をしてるのか。",
+        "お前は少し休むことを覚えたほうがいい。」"
+      ],
       desc: "防衛反応やストレスを司る、少し神経質で警戒心が強い青年。鋭い観察眼を持ち、ハウスの危機を人一倍気にかけている。"
     },
     {
       name: "オキシトシン",
       standImg: "images/IMG_3886.JPG",
       page: "oxytocin.html",
-      voice: "「ねえ、もっとこっちに来てよ。温もりを分け合えば、嫌なことも忘れられるから」",
+      voiceClass: "voice-size-oxytocin",
+      voiceLines: [
+        "「ねえ、もっとこっちに来てよ。",
+        "温もりを分け合えば、嫌なことも忘れられるから。」"
+      ],
       desc: "愛情や信頼感を司る、人懐っこくスキンシップが多めの青年。誰よりも人との繋がりを大切にし、寂しがり屋な一面を持つ。"
     },
     {
       name: "アドレナリン",
       standImg: "images/IMG_3888.jpg",
       page: "adrenaline.html",
-      voice: "「面白い、やってやろうじゃないか！ 燃えてきたぜ！」",
+      voiceClass: "voice-size-adrenaline",
+      voiceLines: [
+        "「面白い、",
+        "やってやろうじゃないか！燃えてきたぜ！」"
+      ],
       desc: "興奮や闘争心を司る、エネルギッシュで情熱的な青年。スリルや挑戦を好み、いつも周囲を引っ張っていくムードメーカー。"
     },
     {
       name: "ドーパミン",
       standImg: "images/IMG_3889.jpg",
       page: "dopamine.html",
-      voice: "「もっとワクワクする最高のこと、始めようよ！ 絶対に後悔させないからさ」",
+      voiceClass: "voice-size-dopamine",
+      voiceLines: [
+        "「もっとワクワクする",
+        "最高のこと、始めようよ！絶対に後悔させないからさ。」"
+      ],
       desc: "快楽や報酬系を司る、好奇心旺盛でチャーミングな青年。楽しいことや新しい刺激が大好きで、いつも面白い企みを探している。"
     },
     {
       name: "ノルアドレナリン",
       standImg: "images/IMG_3890.jpg",
       page: "noradrenaline.html",
-      voice: "「油断するな、いつ何が起きるかわからない。常に気を引き締めておけ」",
+      voiceClass: "voice-size-noradrenaline",
+      voiceLines: [
+        "「油断するな、",
+        "いつ何が起きるかわからない。常に気を引き締めておけ。」"
+      ],
       desc: "緊張や集中を司る、クールでストイックな青年。強い責任感を抱いており、どんな状況でも冷静に状況判断を下す。"
     }
   ];
@@ -70,26 +98,47 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   let current = 0;
 
+  // セリフをキャラクターごとの切れ方・サイズで縦書き列に描画
+  function setVoice(node, lines, voiceClass) {
+    if (!node) return;
+    node.className = 'chara-voice-v';
+    if (voiceClass) node.classList.add(voiceClass);
+    node.textContent = '';
+    lines.forEach((line) => {
+      const s = document.createElement('span');
+      s.className = 'voice-col';
+      s.textContent = line;
+      node.appendChild(s);
+    });
+  }
+
   function render(index) {
     const d = charaData[index];
-    el.img.src = d.standImg;
-    el.img.alt = d.name + 'の立ち絵';
-    el.name.textContent = d.name;
-    el.en.textContent = d.en;
-    el.role.textContent = d.role;
-    el.watermark.textContent = d.en;
-    el.voice.textContent = d.voice;
-    el.desc.textContent = d.desc;
-    el.stand.href = d.page;
-    el.btn.href = d.page;
+    if (!d) return;
+    if (el.img) {
+      el.img.src = d.standImg;
+      el.img.alt = d.name + 'の立ち絵';
+    }
+    if (el.name) el.name.textContent = d.name;
+    if (el.en) el.en.textContent = d.en;
+    if (el.role) el.role.textContent = d.role;
+    if (el.watermark) el.watermark.textContent = d.en;
+    setVoice(el.voice, d.voiceLines, d.voiceClass);
+    if (el.desc) el.desc.textContent = d.desc;
+    if (el.stand) el.stand.href = d.page;
+    if (el.btn) el.btn.href = d.page;
     thumbs.forEach((t, i) => {
       t.classList.toggle('active', i === index);
       t.setAttribute('aria-selected', i === index ? 'true' : 'false');
     });
   }
 
+  if (stage && el.img) {
+    render(0);
+  }
+
   function select(index) {
-    if (index === current) return;
+    if (!stage || index === current) return;
     current = index;
     stage.classList.add('is-switching');
     setTimeout(() => {
@@ -117,18 +166,16 @@ document.addEventListener('DOMContentLoaded', () => {
     siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => siteNav.classList.remove('active')));
   }
 
-
   // =========================================================
   // イントロ（ローディング＋ABOUT告知）
   // =========================================================
-  const INTRO_DURATION = 10000;
+  const INTRO_DURATION = 4000;
   const intro = document.getElementById('intro');
 
   if (intro) {
-    // 揺れるホルモン分子（セロトニン風の模式図）
     const svg = document.getElementById('introMolecule');
     const NS = 'http://www.w3.org/2000/svg';
-    const C = '#e8a9ba', N = '#8aa7d6', O = '#e59a7a';
+    const C = '#ffffff', N = '#ffe3a3', O = '#ffd0df';
     const atoms = [
       [100, 50, 9, C], [134.6, 70, 9, C], [134.6, 110, 9, C], [100, 130, 9, C], [65.4, 110, 9, C], [65.4, 70, 9, C],
       [172, 58, 9, C], [190, 90, 12, N, 'N'], [172, 122, 9, C],
@@ -138,18 +185,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const bonds = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,6],[6,7],[7,8],[8,2],[6,9],[9,10],[10,11],[4,12]];
     const bondEls = bonds.map(() => {
       const l = document.createElementNS(NS, 'line');
-      l.setAttribute('stroke', '#c99aa6'); l.setAttribute('stroke-width', '3'); l.setAttribute('stroke-linecap', 'round');
+      l.setAttribute('stroke', 'rgba(255,255,255,0.85)'); l.setAttribute('stroke-width', '3'); l.setAttribute('stroke-linecap', 'round');
       svg.appendChild(l); return l;
     });
     const atomEls = atoms.map(([, , r, col, label]) => {
       const g = document.createElementNS(NS, 'g');
       const circle = document.createElementNS(NS, 'circle');
-      circle.setAttribute('r', r); circle.setAttribute('fill', col); circle.setAttribute('stroke', '#fff'); circle.setAttribute('stroke-width', '2');
+      circle.setAttribute('r', r); circle.setAttribute('fill', col); circle.setAttribute('stroke', '#d94f82'); circle.setAttribute('stroke-width', '2');
       g.appendChild(circle);
       if (label) {
         const t = document.createElementNS(NS, 'text');
         t.textContent = label; t.setAttribute('y', -r - 4); t.setAttribute('text-anchor', 'middle');
-        t.setAttribute('font-size', '11'); t.setAttribute('fill', '#8a6a72'); t.setAttribute('font-family', 'Cinzel, serif');
+        t.setAttribute('font-size', '11'); t.setAttribute('fill', '#ffffff'); t.setAttribute('font-family', 'Cinzel, serif');
         g.appendChild(t);
       }
       svg.appendChild(g); return g;
@@ -172,7 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
     draw(0);
     if (!still) raf = requestAnimationFrame(draw);
 
-    // 10秒後にローディング画面を閉じる
     let closed = false;
     function closeIntro() {
       if (closed) return;

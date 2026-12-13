@@ -3,62 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ed7199">
   <title>キャラクター詳細 - アドレナリン</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ヘッダー -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="logo"><a href="index.html">LOGO</a></div>
-      <nav class="site-nav">
+      <div class="logo">
+        <a href="index.html#top"><img src="images/horumon_logo.png" alt="ホルモン恋する人シェアハウス"></a>
+      </div>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
         <ul>
           <li><a href="index.html#top">TOP</a></li>
+          <li><a href="index.html#news">NEWS</a></li>
+          <li><a href="index.html#story">STORY</a></li>
           <li><a href="index.html#character">CHARACTER</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="section" style="padding-top: 100px;">
-    <div class="container">
-      <h2 class="section-title">CHARACTER PROFILE</h2>
-      
-      <div class="rounded-box">
-        <div class="chara-detail-inner" style="display: flex; gap: 30px; align-items: flex-start;">
-          <div class="chara-stand" style="width: 40%;">
-            <img src="images/IMG_3888.jpg" alt="アドレナリン" style="width: 100%; border-radius: 16px; object-fit: cover;">
-          </div>
-          <div class="chara-info" style="width: 60%;">
-            <h3 style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 10px;">アドレナリン（Adrenaline）</h3>
-            <p class="chara-voice-sample" style="font-style: italic; margin-bottom: 20px;">「面白い、やってやろうじゃないか！ 燃えてきたぜ！」</p>
-            
-            <div style="margin-bottom: 20px;">
-              <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; margin-bottom: 8px;">プロフィール</h4>
-              <p>司る性質：興奮・闘争心・瞬間的な身体能力の向上<br>性格：エネルギッシュ、情熱的、スリル好き</p>
-            </div>
+  <!-- 架空サイト告知ティッカー（ヘッダー直下に常時表示） -->
+  <div class="fiction-ticker" role="note" aria-label="このサイトは架空のゲームサイトです">
+    <div class="ticker-track">
+      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
+    </div>
+  </div>
 
-            <div style="margin-bottom: 20px;">
-              <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; margin-bottom: 8px;">ホルモンの詳細な性質・解説</h4>
-              <p>
-                副腎髄質から分泌される「闘争・逃走ホルモン」。恐怖や怒り、興奮といった強い情動を感じたときに急激に分泌され、心拍数や血圧を高め、筋肉へ多量の血液を送ることで極限のパフォーマンスを発揮させる。<br>
-                爆発的なエネルギーを生む反面、枯渇したときの反動（エネルギー切れ）も大きい。ハウスのムードメーカーとして刺激的な日常をもたらす。
-              </p>
-            </div>
+  <main class="section chara-page" style="--c: #f03c3b; --c-deep: #b82828; --c-on: #fff;">
+    <div class="container container-wide">
+      <h2 class="section-title">CHARACTER PROFILE</h2>
+
+      <!-- キャラクターデザイン資料と同じ構成：顔アイコン・名前・英名・立ち絵・アップ・セリフ -->
+      <article class="profile-sheet">
+        <div class="sheet-info">
+        <div class="sheet-head">
+          <img class="sheet-icon" src="images/icon6.PNG" alt="アドレナリンの顔アイコン">
+          <div class="sheet-name">
+            <p class="sheet-role">アドレナリン<span>／救急救命士</span></p>
+            <h3 class="sheet-kanji"><ruby>相渡<rt>あいど</rt></ruby><span class="name-gap"></span><ruby>凛<rt>りん</rt></ruby></h3>
+            <p class="sheet-en">adrenaline</p>
           </div>
         </div>
+
+          <div class="sheet-profile">
+            <h4>プロフィール</h4>
+            <p>性別：男　年齢：27歳<br>役職：救急救命士<br>好きなこと：応援　苦手なこと：落ち着くこと</p>
+          </div>
+        </div>
+
+        <div class="sheet-art">
+          <p class="sheet-voice detail-voice-adrenaline" aria-label="セリフ"><span class="voice-col">「面白い、</span><span class="voice-col">やってやろうじゃないか！燃えてきたぜ！」</span></p>
+          <i class="art-bar art-bar-1"></i><i class="art-bar art-bar-2"></i>
+          <img class="art-full" src="images/IMG_3888.jpg" alt="アドレナリンの立ち絵">
+        </div>
+      </article>
+
+      <div class="rounded-box hormone-box">
+        <h4>人物像・性質</h4>
+        <p>「迷う暇があるなら即行動！」を地で行く、圧倒的な推進力とフィジカルの持ち主。トラブルとレスポンスが速く、トラブルが起きれば考えるより先に身体が動いて解決してくれる。<br>誰に対しても分け隔てなく接する「頼もし面倒見の良いアニキ」だが、本人の体力が無限すぎるため、周囲を容赦なく無理矢理に着込んでしまうのが玉にキズ。</p>
       </div>
-      
-      <div class="more-btn-wrapper" style="text-align: center; margin-top: 30px;">
-        <a href="index.html#character" class="more-btn" style="display: inline-block; padding: 10px 30px;">戻る</a>
+
+      <div class="rounded-box hormone-box wiki-detail">
+        <h4>アドレナリンの詳細（ウィキペディア引用）</h4>
+        <p>アドレナリン（エピネフリン）は副腎髄質から分泌されるカテコールアミンです。交感神経刺激に応答して心拍数、心収縮力、血圧、気道拡張、肝臓での糖放出などを促し、緊急時に身体を活動へ備えさせます。</p>
+        <p>血管への作用は受容体の種類や部位によって異なり、筋肉細胞への血流を増やす一方で一部の血管を収縮させます。医療ではアナフィラキシーや心停止などで薬剤として用いられますが、自己判断で使用するものではありません。</p>
+        <p class="wiki-source">出典：<a href="https://ja.wikipedia.org/wiki/アドレナリン" target="_blank" rel="noopener noreferrer">ウィキペディア「アドレナリン」</a>（2026年12月閲覧）</p>
       </div>
+
+      <nav class="chara-pager" aria-label="キャラクター切り替え">
+        <a href="oxytocin.html">&lt; オキシトシン</a>
+        <a href="index.html#character" class="more-btn">一覧へ戻る</a>
+        <a href="dopamine.html">ドーパミン &gt;</a>
+      </nav>
     </div>
   </main>
 
+  <!-- フッター -->
   <footer class="site-footer">
-    <p>&copy; 2026 SHARE HOMEOSTASIS</p>
+    <p>&copy; 2026 The Hormone Love Share House</p>
   </footer>
+
+  
+
+  <script src="script.js"></script>
 </body>
 </html>

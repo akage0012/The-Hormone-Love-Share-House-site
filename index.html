@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ed7199">
   <title>乙女ゲーム作品紹介サイト</title>
   
   <!-- Google Fonts (ガーリー・上品なフォント) -->
@@ -10,16 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
   
-  <!-- Lightbox2 CSS (CDN) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
-  
   <!-- スタイルシート -->
   <link rel="stylesheet" href="style.css">
   <noscript><style>.intro{display:none !important}body.is-intro{overflow:auto}</style></noscript>
 </head>
 <body class="is-intro">
 
-  <!-- 最初に表示するローディング＋ABOUT告知（10秒後に自動で閉じる） -->
+  <!-- 最初に表示するローディング＋ABOUT告知（4秒後に自動で閉じる） -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
     <div class="intro-inner">
       <svg class="intro-molecule" id="introMolecule" viewBox="0 10 300 160" role="img" aria-label="揺れるホルモン分子のイラスト"></svg>
@@ -27,12 +25,9 @@
       <section class="intro-notice">
         <h2 id="introTitle">
           <svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 22.5 21h-21L12 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg>
-          ABOUT　当サイトおよび研究課題について
+          ABOUT
         </h2>
-        <p class="intro-key">このサイトは架空の乙女ゲームの公式サイトです。実在するゲーム・作品ではありません。</p>
-        <p>当ウェブサイトは、情報研究および自作創作研究を目的として作成されたプロトタイプサイトです。</p>
-        <p>女性向けコンテンツにおける視覚効果・UI/UXおよびガーリーデザインの世界観表現についての研究を行っています。</p>
-        <p>サイト内に掲載されているテキスト、画像等のコンテンツは研究・参考目的のダミーデータです。</p>
+        <p class="intro-key">架空の乙女ゲーム公式サイトです。研究課題として制作しています。</p>
       </section>
 
       <p class="intro-loading" aria-hidden="true">NOW LOADING<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
@@ -44,7 +39,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="logo">
-        <a href="#top">LOGO</a>
+        <a href="#top"><img src="images/horumon_logo.png" alt="ホルモン恋する人シェアハウス"></a>
       </div>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
         <span></span>
@@ -57,7 +52,6 @@
           <li><a href="#news">NEWS</a></li>
           <li><a href="#story">STORY</a></li>
           <li><a href="#character">CHARACTER</a></li>
-          <li><a href="#gallery">GALLERY</a></li>
           <li><a href="#about">ABOUT</a></li>
         </ul>
       </nav>
@@ -75,11 +69,7 @@
     <!-- TOP / メインビジュアル -->
     <section id="top" class="section section-top">
       <div class="main-visual">
-        <img src="images/SHARE.png" alt="メインビジュアル">
-        <div class="mv-title">
-          <h1>share homeostasis</h1>
-          <p>〜バランスを保つこと〜</p>
-        </div>
+        <img src="images/horukoi.png" alt="ホルモン恋する人シェアハウス メインビジュアル">
       </div>
 
       <!-- TOP内 NEWS 簡易版 -->
@@ -88,8 +78,8 @@
         <div class="rounded-box">
           <ul class="news-list">
             <li><span class="date">2026/02/14</span><span class="text">公式サイトをリニューアルオープンいたしました。</span></li>
-            <li><span class="date">2026/02/01</span><span class="text">新規ギャラリー画像を追加公開しました。</span></li>
             <li><span class="date">2026/01/15</span><span class="text">キャラクターキャスト情報を更新しました。</span></li>
+            <li><span class="date">2026/01/10</span><span class="text">キャラクタープロフィールを公開しました。</span></li>
           </ul>
         </div>
       </div>
@@ -99,10 +89,10 @@
         <h2 class="section-title">PRODUCT INFO</h2>
         <div class="product-content">
           <div class="product-img">
-            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80" alt="パッケージイメージ">
+            <img src="images/horukoi.png" alt="ほるもんと恋するシェアハウス メインビジュアル">
           </div>
           <div class="product-desc">
-            <p>タイトル：Secret Garden 〜運命の扉〜</p>
+            <p>タイトル：ほるもんと恋するシェアハウス</p>
             <p>ジャンル：女性向け恋愛ADV</p>
             <p>対応機種：Nintendo Switch / iOS / Android</p>
             <p>価格：通常版 6,800円（税込）</p>
@@ -119,11 +109,8 @@
         <div class="rounded-box">
           <ul class="news-list full-list">
             <li><span class="date">2026/02/14</span><span class="text">公式サイトをリニューアルオープンいたしました。</span></li>
-            <li><span class="date">2026/02/10</span><span class="text">バレンタイン特別壁紙プレゼントキャンペーンを開始！</span></li>
-            <li><span class="date">2026/02/01</span><span class="text">新規ギャラリー画像を追加公開しました。</span></li>
-            <li><span class="date">2026/01/20</span><span class="text">主題歌CDの発売が決定いたしました。</span></li>
             <li><span class="date">2026/01/15</span><span class="text">キャラクターキャスト情報を更新しました。</span></li>
-            <li><span class="date">2026/01/01</span><span class="text">新年のご挨拶と今後の更新スケジュールについて。</span></li>
+            <li><span class="date">2026/01/10</span><span class="text">キャラクタープロフィールを公開しました。</span></li>
           </ul>
         </div>
       </div>
@@ -158,53 +145,33 @@
             <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="1"><img src="images/icon2.PNG" alt=""><span class="thumb-name">セロトニン</span></button>
             <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="2"><img src="images/icon3.PNG" alt=""><span class="thumb-name">コルチゾール</span></button>
             <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="3"><img src="images/icon4.PNG" alt=""><span class="thumb-name">オキシトシン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="4"><img src="images/icon5.PNG" alt=""><span class="thumb-name">アドレナリン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="5"><img src="images/icon6.PNG" alt=""><span class="thumb-name">ドーパミン</span></button>
+            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="4"><img src="images/icon6.PNG" alt=""><span class="thumb-name">アドレナリン</span></button>
+            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="5"><img src="images/icon5.PNG" alt=""><span class="thumb-name">ドーパミン</span></button>
             <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="6"><img src="images/icon7.PNG" alt=""><span class="thumb-name">ノルアドレナリン</span></button>
           </div>
           <button type="button" class="slider-arrow next" aria-label="次のキャラクター">&gt;</button>
         </div>
 
-        <!-- メインステージ：大きな立ち絵＋プロフィール -->
+        <!-- メインステージ：左に立ち絵・右に縦書きセリフ＋プロフィール -->
         <div class="chara-stage" id="charaStage">
           <p class="chara-watermark" id="charaWatermark" aria-hidden="true">Heroine</p>
-          <a href="hiroin.html" class="chara-figure" id="charaLinkStand">
-            <img id="charaStandImg" src="images/hiroin3.PNG" alt="ヒロインの立ち絵">
-          </a>
+          <div class="chara-visual">
+            <a href="hiroin.html" class="chara-figure" id="charaLinkStand">
+              <img id="charaStandImg" src="images/hiroin3.PNG" alt="ヒロインの立ち絵">
+            </a>
+            <p class="chara-voice-v voice-size-heroine" id="charaVoice" aria-label="セリフ">
+              <span class="voice-col">「みんなが笑って</span>
+              <span class="voice-col">過ごせるなら、私、どんなことでも頑張れるよ。」</span>
+            </p>
+          </div>
           <div class="chara-profile">
             <p class="chara-role" id="charaRole">大学生</p>
             <h3 class="chara-name" id="charaName">ヒロイン</h3>
             <p class="chara-name-en" id="charaNameEn">Heroine</p>
-            <p class="chara-voice-sample" id="charaVoice">「みんなが笑って過ごせるなら、私、どんなことでも頑張れるよ。」</p>
             <p class="chara-desc" id="charaDesc">柔らかく心優しい大学生。自分のことよりも周囲の平和や他人の幸せを優先し、個性豊かな住人たちの痛みに寄り添いながらハウスのバランスを保とうと奮闘する。</p>
             <a href="hiroin.html" id="charaDetailBtn" class="more-btn">詳しく見る &gt;</a>
           </div>
         </div>
-
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="section">
-      <div class="container">
-        <h2 class="section-title">GALLERY</h2>
-        <div class="gallery-grid">
-          <!-- Lightbox2 連動リンク (data-lightbox="gallery") -->
-          <a href="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery" data-title="月明かりの庭園" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="ギャラリー画像1">
-          </a>
-          <a href="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery" data-title="秘密のお茶会" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80" alt="ギャラリー画像2">
-          </a>
-          <a href="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery" data-title="咲き誇る薔薇" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=800&q=80" alt="ギャラリー画像3">
-          </a>
-          <a href="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80" data-lightbox="gallery" data-title="舞踏会での奇跡" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" alt="ギャラリー画像4">
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- ABOUT -->
     <section id="about" class="section">
@@ -212,9 +179,9 @@
         <h2 class="section-title">ABOUT</h2>
         <div class="rounded-box about-box">
           <h3>当サイトおよび研究課題について</h3>
-          <p>当ウェブサイトは、情報研究および自作創作研究を目的として作成されたプロトタイプサイトです。</p>
-          <p>女性向けコンテンツにおける視覚効果・UI/UXおよびガーリーデザインの世界観表現についての研究を行っています。</p>
-          <p>サイト内に掲載されているテキスト、画像等のコンテンツは研究・参考目的のダミーデータです。</p>
+          <p>このウェブサイトは、架空の乙女ゲーム「ホルモン恋する人シェアハウス」の公式サイトという設定で制作したプロトタイプです。実在するゲーム・作品・人物とは関係ありません。</p>
+          <p>本サイトは情報研究および自作創作研究を目的としており、女性向けコンテンツにおける視覚効果、UI/UX、ガーリーデザインの世界観表現がユーザーにどのように伝わるかを検証するために作成されています。</p>
+          <p>掲載しているキャラクター、ストーリー、商品情報、ニュース、テキスト、画像はすべて研究・参考目的の架空データです。内容には一部外部素材やサンプル表現を含む場合があります。</p>
         </div>
       </div>
     </section>
@@ -222,15 +189,11 @@
 
   <!-- フッター -->
   <footer class="site-footer">
-    <p>&copy; 2026 SHARE HOMEOSTASIS</p>
+    <p>&copy; 2026 The Hormone Love Share House</p>
   </footer>
 
   
 
-  <!-- Lightbox2 JavaScript & jQuery (CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
-  
   <!-- JavaScript -->
   <script src="script.js"></script>
 </body>

@@ -3,62 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ed7199">
   <title>キャラクター詳細 - ノルアドレナリン</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ヘッダー -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="logo"><a href="index.html">LOGO</a></div>
-      <nav class="site-nav">
+      <div class="logo">
+        <a href="index.html#top"><img src="images/horumon_logo.png" alt="ホルモン恋する人シェアハウス"></a>
+      </div>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
         <ul>
           <li><a href="index.html#top">TOP</a></li>
+          <li><a href="index.html#news">NEWS</a></li>
+          <li><a href="index.html#story">STORY</a></li>
           <li><a href="index.html#character">CHARACTER</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="section" style="padding-top: 100px;">
-    <div class="container">
-      <h2 class="section-title">CHARACTER PROFILE</h2>
-      
-      <div class="rounded-box">
-        <div class="chara-detail-inner" style="display: flex; gap: 30px; align-items: flex-start;">
-          <div class="chara-stand" style="width: 40%;">
-            <img src="images/IMG_3890.jpg" alt="ノルアドレナリン" style="width: 100%; border-radius: 16px; object-fit: cover;">
-          </div>
-          <div class="chara-info" style="width: 60%;">
-            <h3 style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 10px;">ノルアドレナリン（Noradrenaline）</h3>
-            <p class="chara-voice-sample" style="font-style: italic; margin-bottom: 20px;">「油断するな、いつ何が起きるかわからない。常に気を引き締めておけ」</p>
-            
-            <div style="margin-bottom: 20px;">
-              <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; margin-bottom: 8px;">プロフィール</h4>
-              <p>司る性質：緊張・集中力・危機管理・怒り<br>性格：クール、ストイック、強い責任感</p>
-            </div>
+  <!-- 架空サイト告知ティッカー（ヘッダー直下に常時表示） -->
+  <div class="fiction-ticker" role="note" aria-label="このサイトは架空のゲームサイトです">
+    <div class="ticker-track">
+      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
+    </div>
+  </div>
 
-            <div style="margin-bottom: 20px;">
-              <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; margin-bottom: 8px;">ホルモンの詳細な性質・解説</h4>
-              <p>
-                交感神経を優位にし、危機的な状況下での集中力や判断力を高める神経伝達物質。別名「怒りや恐怖のホルモン」とも呼ばれ、プレッシャーに直面したときに身体を戦闘・警戒モードに切り替える。<br>
-                慢性的なストレスに晒されると過剰分泌され、不安感や強い攻撃性を生む原因にもなる。ハウスの治安や規律を守るための頼もしい番人。
-              </p>
-            </div>
+  <main class="section chara-page" style="--c: #8842a5; --c-deep: #782090; --c-on: #fff;">
+    <div class="container container-wide">
+      <h2 class="section-title">CHARACTER PROFILE</h2>
+
+      <!-- キャラクターデザイン資料と同じ構成：顔アイコン・名前・英名・立ち絵・アップ・セリフ -->
+      <article class="profile-sheet">
+        <div class="sheet-info">
+        <div class="sheet-head">
+          <img class="sheet-icon" src="images/icon7.PNG" alt="ノルアドレナリンの顔アイコン">
+          <div class="sheet-name">
+            <p class="sheet-role">ノルアドレナリン<span>／弁護士</span></p>
+            <h3 class="sheet-kanji"><ruby>能登<rt>のと</rt></ruby><span class="name-gap"></span><ruby>廉<rt>れん</rt></ruby></h3>
+            <p class="sheet-en">norepinephrine</p>
           </div>
         </div>
+
+          <div class="sheet-profile">
+            <h4>プロフィール</h4>
+            <p>性別：男　年齢：27歳<br>役職：弁護士<br>好きなこと：指揮　苦手なこと：失敗</p>
+          </div>
+        </div>
+
+        <div class="sheet-art">
+          <p class="sheet-voice detail-voice-noradrenaline" aria-label="セリフ"><span class="voice-col">「油断するな、</span><span class="voice-col">いつ何が起きるかわからない。常に気を引き締めておけ」</span></p>
+          <i class="art-bar art-bar-1"></i><i class="art-bar art-bar-2"></i>
+          <img class="art-full" src="images/IMG_3890.jpg" alt="ノルアドレナリンの立ち絵">
+        </div>
+      </article>
+
+      <div class="rounded-box hormone-box">
+        <h4>人物像・性質</h4>
+        <p>冷静沈着なエリート弁護士。連日、弁護士業で忙しくてもかかわらず、ハウスの家事やタスクを完璧にこなし、一切の手抜きを許さない。トラブル発生時には、圧倒的な冷静さで即座に原因を分析し、住人たちへ的確な指示を出して場を収めてくれる「頼れる司令塔」。<br>強迫観念が強く、失敗するとパニックになりやすい「意外な一面」もある。</p>
       </div>
-      
-      <div class="more-btn-wrapper" style="text-align: center; margin-top: 30px;">
-        <a href="index.html#character" class="more-btn" style="display: inline-block; padding: 10px 30px;">戻る</a>
+
+      <div class="rounded-box hormone-box wiki-detail">
+        <h4>ノルアドレナリンの詳細（ウィキペディア引用）</h4>
+        <p>ノルアドレナリン（ノルエピネフリン）は交感神経終末や中枢神経系で働くカテコールアミンで、脳の覚醒・注意・集中、ストレス応答、血圧調節などに関わります。副腎髄質からもごく一部が分泌されます。</p>
+        <p>危機に直面すると心拍数や血管収縮、血圧を高め、注意や反応を鋭くします。一方で慢性的な過剰状態や不足は不安・眠気・血圧異常などへ影響し得るため、適切な濃度と環境に応じたバランスが重要です。</p>
+        <p class="wiki-source">出典：<a href="https://ja.wikipedia.org/wiki/ノルアドレナリン" target="_blank" rel="noopener noreferrer">ウィキペディア「ノルアドレナリン」</a>（2026年12月閲覧）</p>
       </div>
+
+      <nav class="chara-pager" aria-label="キャラクター切り替え">
+        <a href="dopamine.html">&lt; ドーパミン</a>
+        <a href="index.html#character" class="more-btn">一覧へ戻る</a>
+        <a href="hiroin.html">ヒロイン &gt;</a>
+      </nav>
     </div>
   </main>
 
+  <!-- フッター -->
   <footer class="site-footer">
-    <p>&copy; 2026 SHARE HOMEOSTASIS</p>
+    <p>&copy; 2026 The Hormone Love Share House</p>
   </footer>
+
+  
+
+  <script src="script.js"></script>
 </body>
 </html>
