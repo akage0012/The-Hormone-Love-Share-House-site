@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ed7199">
+  <title>キャラクター詳細 - ヒロイン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600&family=Yomogi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html#top"><img src="images/horumon_logo.png" alt="ホルモン恋する人シェアハウス"></a>
+      </div>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html#top">TOP</a></li>
+          <li><a href="index.html#news">NEWS</a></li>
+          <li><a href="index.html#story">STORY</a></li>
+          <li><a href="index.html#character">CHARACTER</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 架空サイト告知ティッカー（ヘッダー直下に常時表示） -->
+  <div class="fiction-ticker" role="note" aria-label="このサイトは架空のゲームサイトです">
+    <div class="ticker-track">
+      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
+    </div>
+  </div>
+
+  <main class="section chara-page" style="--c: #edaf10; --c-deep: #e88810; --c-on: #4a3200;">
+    <div class="container container-wide">
+      <h2 class="section-title">CHARACTER PROFILE</h2>
+
+      <!-- キャラクターデザイン資料と同じ構成：顔アイコン・名前・英名・立ち絵・アップ・セリフ -->
+      <article class="profile-sheet">
+        <div class="sheet-info">
+        <div class="sheet-head">
+          <img class="sheet-icon" src="images/icon1.PNG" alt="ヒロインの顔アイコン">
+          <div class="sheet-name">
+            <p class="sheet-role">ヒロイン<span>／シェアハウスの臨時管理人</span></p>
+            <h3 class="sheet-kanji"><ruby>遠藤<rt>えんどう</rt></ruby><span class="name-gap"></span><ruby>瑠衣<rt>るい</rt></ruby></h3>
+            <p class="sheet-en">endorphins</p>
+          </div>
+        </div>
+
+          <div class="sheet-profile">
+            <h4>プロフィール</h4>
+            <p>性別：女　年齢：19歳<br>学年：心理学部大学2年生<br>好きなこと：誰かの役に立つこと　苦手なこと：自己管理</p>
+          </div>
+        </div>
+
+        <div class="sheet-art">
+          <p class="sheet-voice detail-voice-heroine" aria-label="セリフ"><span class="voice-col">「みんなが笑って</span><span class="voice-col">過ごせるなら、私、どんなことでも頑張れるよ。」</span></p>
+          <i class="art-bar art-bar-1"></i><i class="art-bar art-bar-2"></i>
+          <img class="art-full" src="images/hiroin3.PNG" alt="ヒロインの立ち絵">
+        </div>
+      </article>
+
+      <div class="rounded-box hormone-box">
+        <h4>人物像・性質</h4>
+        <p>ハウスの臨時管理人を務める、柔らかく心優しい大学生。<br>自分のことよりも周囲の平和や他人の幸せを最優先にしてしまう、強力な「自己犠牲型」のヒロイン。個性が強すぎて衝突しがちな住人たちの間に立ち、彼らのバランスを保とうと奮闘する。弱みが強すぎる住人の衝突やトラブルを前にしても、一人ひとりの痛みに寄り添いながらハウスの調和を守る。</p>
+      </div>
+
+      <div class="rounded-box hormone-box wiki-detail">
+        <h4>エンドルフィンの詳細（ウィキペディア引用）</h4>
+        <p>エンドルフィンは脳や脊髄で産生される内因性オピオイドペプチド群の総称です。主にμ・κ・δオピオイド受容体へ結合し、鎖や痛みの伝達を抑える作用、ストレスへの適応、快感や報酬感情などに関わります。</p>
+        <p>運動後の爽快感や「ランナーズハイ」はエンドルフィンだけで説明できるわけではなく、ドーパミンやセロトニン、カンナビノイド系など複数の経路が関係する可能性が指摘されています。エンドルフィンは単一の物質ではなく、β-エンドルフィンなど複数のペプチドからなる点が重要です。</p>
+        <p class="wiki-source">出典：<a href="https://ja.wikipedia.org/wiki/エンドルフィン" target="_blank" rel="noopener noreferrer">ウィキペディア「エンドルフィン」</a>（2026年12月閲覧）</p>
+      </div>
+
+      
+      <nav class="chara-pager" aria-label="キャラクター切り替え">
+        <a href="noradrenaline.html">&lt; ノルアドレナリン</a>
+        <a href="index.html#character" class="more-btn">一覧へ戻る</a>
+        <a href="serotonin.html">セロトニン &gt;</a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p>&copy; 2026 The Hormone Love Share House</p>
+  </footer>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
