@@ -15,10 +15,30 @@
   <link rel="stylesheet" href="style.css">
   <noscript><style>.intro{display:none !important}body.is-intro{overflow:auto}</style></noscript>
 </head>
-<body class="is-intro">
+<body>
+
+  <script>
+    try {
+      if (localStorage.getItem('hormoneWebsiteIntroSeen') === 'true') {
+        document.documentElement.classList.add('intro-seen');
+      } else {
+        localStorage.setItem('hormoneWebsiteIntroSeen', 'true');
+        document.body.classList.add('is-intro');
+      }
+    } catch (_) {
+      document.body.classList.add('is-intro');
+    }
+  </script>
 
   <!-- 最初に表示するローディング＋ABOUT告知（4秒後に自動で閉じる） -->
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <script>
+      if (document.documentElement.classList.contains('intro-seen')) {
+        const introForSeenVisit = document.currentScript.parentElement;
+        introForSeenVisit.hidden = true;
+        introForSeenVisit.style.display = 'none';
+      }
+    </script>
     <div class="intro-inner">
       <svg class="intro-molecule" id="introMolecule" viewBox="0 10 300 160" role="img" aria-label="揺れるホルモン分子のイラスト"></svg>
 
@@ -61,7 +81,7 @@
   <!-- 架空サイト告知ティッカー（ヘッダー直下に常時表示） -->
   <div class="fiction-ticker" role="note" aria-label="このサイトは架空のゲームサイトです">
     <div class="ticker-track">
-      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span><span aria-hidden="true">※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
+      <span>※ このサイトは研究課題として制作した架空の乙女ゲームサイトです。実在のゲーム・作品ではありません。</span>
     </div>
   </div>
 
@@ -93,10 +113,9 @@
           </div>
           <div class="product-desc">
             <p>タイトル：ほるもんと恋するシェアハウス</p>
-            <p>ジャンル：女性向け恋愛ADV</p>
-            <p>対応機種：Nintendo Switch / iOS / Android</p>
-            <p>価格：通常版 6,800円（税込）</p>
-            <p>CERO：B（12才以上対象）</p>
+            <p>ジャンル：恋愛シナリオノベルゲーム</p>
+            <p>価格：無料</p>
+            <p>対応OS：Windows / Mac / iOS / Android</p>
           </div>
         </div>
       </div>
@@ -140,14 +159,22 @@
         <!-- キャラ選択：顔が分かる角丸四角アイコン（紹介の上に表示） -->
         <div class="character-slider">
           <button type="button" class="slider-arrow prev" aria-label="前のキャラクター">&lt;</button>
-          <div class="chara-thumbnails" role="tablist" aria-label="キャラクター選択">
-            <button type="button" class="chara-thumb active" role="tab" aria-selected="true" data-index="0"><img src="images/icon1.PNG" alt=""><span class="thumb-name">ヒロイン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="1"><img src="images/icon2.PNG" alt=""><span class="thumb-name">セロトニン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="2"><img src="images/icon3.PNG" alt=""><span class="thumb-name">コルチゾール</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="3"><img src="images/icon4.PNG" alt=""><span class="thumb-name">オキシトシン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="4"><img src="images/icon6.PNG" alt=""><span class="thumb-name">アドレナリン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="5"><img src="images/icon5.PNG" alt=""><span class="thumb-name">ドーパミン</span></button>
-            <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="6"><img src="images/icon7.PNG" alt=""><span class="thumb-name">ノルアドレナリン</span></button>
+          <div class="chara-thumbnails" role="tablist" aria-label="キャラクター選択" style="display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:16px;overflow-x:auto">
+            <div class="chara-group chara-group-heroine" role="presentation">
+              <span class="chara-group-label">ヒロイン</span>
+              <button type="button" class="chara-thumb active" role="tab" aria-selected="true" data-index="0"><img src="images/icon1.PNG" alt=""><span class="thumb-name">エンドルフィン</span></button>
+            </div>
+            <div class="chara-group chara-group-hormone" role="presentation">
+              <span class="chara-group-label">ホルモンキャラクター</span>
+              <div class="chara-group-items">
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="1"><img src="images/icon2.PNG" alt=""><span class="thumb-name">セロトニン</span></button>
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="2"><img src="images/icon3.PNG" alt=""><span class="thumb-name">コルチゾール</span></button>
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="3"><img src="images/icon4.PNG" alt=""><span class="thumb-name">オキシトシン</span></button>
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="4"><img src="images/icon6.PNG" alt=""><span class="thumb-name">アドレナリン</span></button>
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="5"><img src="images/icon5.PNG" alt=""><span class="thumb-name">ドーパミン</span></button>
+                <button type="button" class="chara-thumb" role="tab" aria-selected="false" data-index="6"><img src="images/icon7.PNG" alt=""><span class="thumb-name">ノルアドレナリン</span></button>
+              </div>
+            </div>
           </div>
           <button type="button" class="slider-arrow next" aria-label="次のキャラクター">&gt;</button>
         </div>
@@ -179,7 +206,7 @@
         <h2 class="section-title">ABOUT</h2>
         <div class="rounded-box about-box">
           <h3>当サイトおよび研究課題について</h3>
-          <p>このウェブサイトは、架空の乙女ゲーム「ほるもんと恋するシェアハウス」の公式サイトという設定で制作したプロトタイプです。実在するゲーム・作品・人物とは関係ありません。</p>
+          <p>このウェブサイトは、架空の乙女ゲーム「ホルモン恋する人シェアハウス」の公式サイトという設定で制作したプロトタイプです。実在するゲーム・作品・人物とは関係ありません。</p>
           <p>本サイトは情報研究および自作創作研究を目的としており、女性向けコンテンツにおける視覚効果、UI/UX、ガーリーデザインの世界観表現がユーザーにどのように伝わるかを検証するために作成されています。</p>
           <p>掲載しているキャラクター、ストーリー、商品情報、ニュース、テキスト、画像はすべて研究・参考目的の架空データです。内容には一部外部素材やサンプル表現を含む場合があります。</p>
         </div>

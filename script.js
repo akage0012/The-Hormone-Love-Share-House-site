@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const INTRO_DURATION = 4000;
   const intro = document.getElementById('intro');
 
-  if (intro) {
+  if (intro && !intro.hidden) {
     const svg = document.getElementById('introMolecule');
     const NS = 'http://www.w3.org/2000/svg';
     const C = '#ffffff', N = '#ffe3a3', O = '#ffd0df';
